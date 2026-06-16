@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Productivity Hub</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">
+            Student Productivity Hub
+        </a>
+
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a href="#dashboard" class="nav-link">Dashboard</a></li>
+                <li class="nav-item"><a href="#tasks" class="nav-link">Tasks</a></li>
+                <li class="nav-item"><a href="#timer" class="nav-link">Pomodoro</a></li>
+                <li class="nav-item"><a href="#notes" class="nav-link">Notes</a></li>
+                <li class="nav-item"><a href="#goals" class="nav-link">Goals</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ================= HERO SECTION ================= -->
+
+<section id="dashboard" class="py-5">
+
+    <div class="container">
+
+        <div class="hero-card text-center ">
+
+            <h1 id="welcomeMessage">
+                Welcome Back 👋
+            </h1>
+
+            <p id="currentDate">
+                Loading Date...
+            </p>
+
+            <p id="currentTime">
+                Loading Time...
+            </p>
+
+            <blockquote id="quote">
+                Loading Quote...
+            </blockquote>
+
+            <div class="hero-productivity">
+
+                <h4>
+                    Today's Productivity
+                </h4>
+
+                <h2 id="heroProductivity">
+                    0%
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ================= STATS ================= -->
+
+<section class="pb-5">
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5>Total Tasks</h5>
+                        <h2 id="totalTasks">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5>Completed</h5>
+                        <h2 id="completedTasks">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5>Active</h5>
+                        <h2 id="activeTasks">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5>Productivity</h5>
+                        <h2 id="productivityScore">0%</h2>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= TASK MANAGER ================= -->
+
+<section id="tasks" class="py-5">
+    <div class="container">
+
+        <h2 class="mb-4">Task Manager</h2>
+
+        <div class="row">
+
+            <div class="col-md-8">
+                <input
+                    type="text"
+                    id="taskInput"
+                    class="form-control"
+                    placeholder="Enter a task..."
+                >
+            </div>
+
+            <div class="col-md-4">
+                <button id="addTaskBtn" class="btn btn-primary w-100">
+                    Add Task
+                </button>
+            </div>
+
+        </div>
+
+        <ul id="taskList" class="list-group mt-4">
+        </ul>
+
+    </div>
+</section>
+
+<!-- ================= POMODORO ================= -->
+
+<section id="timer" class="py-5">
+    <div class="container text-center">
+
+        <h2 class="mb-4">Pomodoro Timer</h2>
+        <div class="timer-box">
+
+        <h1 id="timerDisplay" >
+            25:00
+        </h1>
+
+        <div class="mt-3">
+
+            <button id="startBtn" class="btn btn-success">
+                Start
+            </button>
+
+            <button id="pauseBtn" class="btn btn-warning">
+                Pause
+            </button>
+
+            <button id="resetBtn" class="btn btn-danger">
+                Reset
+            </button>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= NOTES ================= -->
+
+<section id="notes" class="py-5">
+    <div class="container">
+
+        <h2 class="mb-4">Notes</h2>
+
+        <textarea
+            id="notesArea"
+            class="form-control"
+            rows="8"
+            placeholder="Write your notes here..."
+        ></textarea>
+
+    </div>
+</section>
+
+<!-- ================= GOALS ================= -->
+
+<section id="goals" class="py-5">
+    <div class="container">
+
+        <h2 class="mb-4">Daily Goals</h2>
+
+        <input
+            type="text"
+            id="goalInput"
+            class="form-control mb-3"
+            placeholder="Enter your goal..."
+        >
+
+        <button id="addGoalBtn" class="btn btn-primary">
+            Add Goal
+        </button>
+
+        <ul id="goalList" class="list-group mt-4">
+        </ul>
+
+        <div class="progress mt-4">
+            <div
+                id="goalProgress"
+                class="progress-bar"
+                role="progressbar"
+                style="width:50%"
+            >
+                50%
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="bg-dark text-white text-center py-3">
+    <p class="mb-0">
+        Student Productivity Hub © 2026
+    </p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Main JS -->
+<script src="script.js"></script>
+
+</body>
+</html>
